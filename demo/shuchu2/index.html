@@ -170,6 +170,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,[data-chip]:focus-
 .colors button{width:30px;height:30px;border-radius:50%}
 .colors button.on{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
 .warn{color:var(--orange)}
+.tip{position:absolute;left:12px;right:12px;bottom:76px;z-index:25;pointer-events:none;padding:8px 12px;border-radius:12px;font-size:12px;line-height:1.45;background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 2px 10px #0002;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tip[hidden]{display:none}
 .tut{position:absolute;inset:0;z-index:70;background:light-dark(#fff,#000);display:flex;flex-direction:column}
 .tut .skip{align-self:flex-end;color:var(--accent);padding:14px 18px;min-height:50px}
 .tut .pg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 28px;text-align:center}
@@ -203,7 +205,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[data-chip]:focus-
     <h1>集中ログ お試し版</h1>
     <p>作業の時間を記録して、今日の目標にどこまで届いたかが見える iPhone アプリです。右の画面は、アプリと同じ作り・同じ動きで、ブラウザで触れます。下のタブで「作業」「記録」「設定」を切り替えられます。</p>
     <label class="speedbox"><span>お試し速度（1分＝1秒）<small>オフにすると、実際の時間で進みます</small></span><span class="sw"><input type="checkbox" id="fast" checked><i></i></span></label>
-    <p class="note">最初から入っている記録は見本です。ここで足した記録は、このページを閉じると消えます。ロック画面の表示・通知・iCloud への保存は、iPhone のアプリだけの機能です。時間が来ると音が鳴るので、音量に気をつけてください。</p>
+    <p class="note">最初から入っている記録は見本です。ここで足した記録は、このページを閉じると消えます。ロック画面の表示・通知・iCloud への保存は、iPhone のアプリだけの機能です。お試し版は画面を開いている時だけ動き、閉じたりほかのアプリに移ったりするとタイマーと記録は止まります。時間が来ると音が鳴るので、音量に気をつけてください。</p>
   </section>
   <div class="phone"><div class="screen" id="screen">
     <div class="status"><span id="clk" class="mono">9:41</span><span class="island"></span><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="2" height="5" rx="1" fill="currentColor" opacity=".4"/></svg></div>
@@ -213,6 +215,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[data-chip]:focus-
     <nav class="tabs" role="tablist" id="tabs"></nav>
     <div class="layer" id="sheetL"><div class="sheet" id="sheet"></div></div>
     <div class="layer" id="finL"><div class="sheet" id="fin"></div></div>
+    <div id="tip" class="tip" hidden>📱 お試し版は、この画面を開いている時だけ動きます。閉じたり、ほかのアプリに移ったり、画面が消えたりすると、タイマーと記録は止まり、音も鳴りません（アプリでは閉じていても鳴ります）</div>
     <div id="over"></div>
   </div></div>
 </main>
@@ -321,18 +324,37 @@ function synth(kind){if(wavCache[kind])return wavCache[kind];const rate=44100,ou
  return wavCache[kind]=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
 let player=null;
 function soundURL(id){if(id[0]==='b')return synth(id.slice(1));if(id.startsWith('r-'))return'sounds/'+id.slice(2)+'.m4a';const c=S.custom.find(c=>c.id===id);return c?c.url:synth(2)}
-/* iPhone の Safari は、画面を押した時に作った音しか鳴らさない。最初に押した時に1つの音の再生役を「起こして」おき、
-   タイマーが0になった時もその同じ再生役で鳴らす（新しく作ると鳴らない） */
-const AP=new Audio();AP.preload='auto';AP.setAttribute('playsinline','');let apUnlocked=false,apCap=null;
+/* iPhone の Safari は、指で押した操作（click・touchend）の中で再生した音の再生役しか、あとで鳴らさない。
+   最初の操作と「始める」などを押した時に、1つの再生役 AP で無音を再生しておき、0になった時もその AP で鳴らす。
+   準備がうまくいった時だけ印を付け、鳴っている間は準備しない。古い準備の結果は番号（apReq）で捨てる */
+const AP=new Audio();AP.preload='auto';AP.setAttribute('playsinline','');let apUnlocked=false,apCap=null,apReq=0,needTap=false;
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
-function unlockAudio(){if(apUnlocked)return;apUnlocked=true;try{AP.src=SILENT;AP.muted=true;const r=AP.play();if(r&&r.then)r.then(()=>{AP.pause();AP.muted=false}).catch(()=>{AP.muted=false;apUnlocked=false});else{AP.pause();AP.muted=false}}catch(e){AP.muted=false;apUnlocked=false}}
-['pointerdown','touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
-function play(id,loop=false){stopRinging();try{AP.muted=false;AP.loop=loop;AP.src=soundURL(id);AP.currentTime=0;player=AP;
+const SILENT=(()=>{const n=4410,b=new ArrayBuffer(44+n*2),d=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,44100,true);d.setUint32(28,88200,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+function unlockAudio(force){if(player||(apUnlocked&&force!==true))return;const id=++apReq;
+ try{AP.muted=false;AP.loop=false;apCap=null;AP.src=SILENT;const r=AP.play();
+  const ok=()=>{if(id!==apReq)return;apUnlocked=true;try{AP.pause()}catch(e){}};
+  if(r&&r.then)r.then(ok).catch(()=>{});else ok()}catch(e){}}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
+function play(id,loop=false){stopRinging();const req=++apReq;needTap=false;try{AP.muted=false;AP.loop=loop;AP.src=soundURL(id);player=AP;
  apCap=id.startsWith('c-')?(()=>{if(AP.currentTime>30){if(loop)AP.currentTime=0;else AP.pause()}}):null;
- const r=AP.play();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+ const r=AP.play();if(r&&r.catch)r.catch(()=>{if(req!==apReq||!loop)return;needTap=true;apUnlocked=false;if(S.finish)render()})}catch(e){}}
 AP.addEventListener('timeupdate',()=>{if(apCap)apCap()});
-function stopRinging(){if(player){try{player.pause()}catch(e){}player=null}apCap=null}
+function stopRinging(){apReq++;needTap=false;if(player){try{player.pause()}catch(e){}player=null}apCap=null}
+/* タイマー中は画面を消さない（できるブラウザだけ） */
+let wakeLock=null;
+function syncWake(){const want=!!(T()&&T().endsAt!=null)&&document.visibilityState==='visible';
+ if(want&&!wakeLock&&navigator.wakeLock){wakeLock='pending';navigator.wakeLock.request('screen').then(l=>{wakeLock=l;l.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{wakeLock=null})}
+ else if(!want&&wakeLock&&wakeLock!=='pending'){try{wakeLock.release()}catch(e){}wakeLock=null}}
+/* お試し版は、画面を開いている時だけ動かす。閉じる・ほかのアプリへ移る・画面がロックされたら、鳴っている音を止め、
+   タイマーと記録中の記録も止める（あとで勝手に鳴らない）。戻ってきたら、止めたことを知らせる */
+let leftReset=false;
+function leaveReset(){stopRinging();const had=!!(T()||running());if(T()){S.timer=null;S.finish=null}if(running())stop();if(had)leftReset=true;S.sheet=null;try{render()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{wakeLock=wakeLock==='pending'?null:wakeLock;
+ if(document.visibilityState==='hidden'){leaveReset();syncWake();return}
+ syncWake();if(leftReset){leftReset=false;alertBox('タイマーを止めました','お試し版は、この画面を開いている時だけ動きます。画面を閉じたり、ほかのアプリに移ったりしたので、タイマーと記録を止めました。もう一度始めてください。',[{t:'OK',c:1}])}});
+window.addEventListener('pagehide',leaveReset);
 
 /* ===== タイマー（FocusTimer.swift） ===== */
 const T=()=>S.timer;
@@ -540,7 +562,7 @@ function settingsView(){if(S.setNav==='sound')return soundView();const s=S.set,a
  <div class="sec"><div class="group"><label class="row"><span style="display:flex">${IC.lock}</span><span class="grow">ロック画面に今の作業を出す</span>${sw('lock',s.lock)}</label></div><div class="secf">記録中は、iPhone を閉じたままロック画面とダイナミックアイランドで作業と経過時間が見えます。記録だけの時は「止める」を、タイマーの時は終わった時に「作業を続ける」「作業をやめる」を押せます。</div></div>
  <div class="sec"><div class="sech">目標</div><div class="group">${durRow('dayGoal','1日の目標',s.dayGoal,0,{step:5,zero:'目標なし'})}</div><div class="secf">全部の作業を合わせた1日の目標です。押すと時間と分を選べます。作業ごとの目標は、作業を長押しして入れられます。</div></div>
  <div class="sec"><div class="sech">ポモドーロ</div><div class="group">${durRow('work','作業',s.work,s.workS,{sec:1})}${durRow('short','休憩',s.short,s.shortS,{sec:1})}${countRow('every','長い休憩',s.every,[0,2,3,4,5,6,7,8],'回ごと','入れない')}${s.every>0?durRow('long','長い休憩の長さ',s.long,s.longS,{sec:1}):''}</div><div class="secf">作業タブでポモドーロを選んだ時にも変えられます。</div></div>
- <div class="sec"><div class="sech">タイマーの音</div><div class="group"><label class="row rw"><span class="grow">終わった時に音を鳴らす</span>${sw('soundOn',s.soundOn)}</label>${s.soundOn?`<button class="row rw" data-act="soundNav" style="width:100%;text-align:left"><span class="grow">音</span><span class="val">${esc(soundName(s.soundID))}</span><span class="chev">${IC.r}</span></button>`:''}</div><div class="secf">アプリを閉じている時は、通知の音で知らせます。iPhone の「設定」→「通知」→「集中ログ」で通知をオンにしてください。</div></div>
+ <div class="sec"><div class="sech">タイマーの音</div><div class="group"><label class="row rw"><span class="grow">終わった時に音を鳴らす</span>${sw('soundOn',s.soundOn)}</label>${s.soundOn?`<button class="row rw" data-act="soundNav" style="width:100%;text-align:left"><span class="grow">音</span><span class="val">${esc(soundName(s.soundID))}</span><span class="chev">${IC.r}</span></button>`:''}</div><div class="secf">アプリを閉じている時は、通知の音で知らせます。iPhone の「設定」→「通知」→「集中ログ」で通知をオンにしてください。（このお試し版は、画面を開いている時だけ動きます。閉じるとタイマーは止まります）</div></div>
  <div class="sec"><div class="group"><button class="row link" data-act="tutorial" style="width:100%">${IC.q}使い方を見る</button></div></div>
  <div class="sec"><div class="sech"><span>作業</span><button class="act" style="font-weight:600" data-act="editMode">${S.editMode?'完了':'並べ替え'}</button></div><div class="group">${visible().map((a,i,v)=>`<div class="row rw"><button data-editact="${a.id}" style="display:flex;align-items:center;gap:10px;flex:1;text-align:left;min-height:30px"><i style="width:12px;height:12px;border-radius:50%;background:${col(a.ci)};flex:none"></i>${esc(dn(a))}${a.goal>0?`<span class="cap" style="margin-left:auto">目標 ${dur(a.goal)}</span>`:''}</button>${S.editMode?`<button data-mv="${a.id}:-1" ${i?'':'disabled'} style="color:var(--accent);width:36px;height:36px;display:grid;place-content:center" aria-label="上へ">${IC.up}</button><button data-mv="${a.id}:1" ${i<v.length-1?'':'disabled'} style="color:var(--accent);width:36px;height:36px;display:grid;place-content:center" aria-label="下へ">${IC.down}</button>`:''}</div>`).join('')}
   ${arch.length?`<button class="row rw" data-act="arch" style="width:100%;text-align:left" aria-expanded="${S.showArch}"><span class="grow">外した作業（${arch.length}）</span><span class="chev" style="transform:rotate(${S.showArch?90:0}deg)">${IC.r}</span></button>${S.showArch?arch.map(a=>`<button class="row rw link" data-editact="${a.id}" style="width:100%;text-align:left;padding-left:36px">${esc(dn(a))}</button>`).join(''):''}`:''}</div><div class="secf">${S.editMode?'矢印で上下に動かすと、作業のボタンの並びも変わります':'押すと、名前・色・目標を直せます'}</div></div>
@@ -560,7 +582,8 @@ function finishHTML(){const s=S.finish;if(!s)return'';const a=s.a&&act(s.a),toBr
  let b;if(toBreak)b=`<button class="btn pri" style="--bt:var(--green)" data-act="stopWork"><b style="display:flex;gap:6px;align-items:center">${ic(IC.cup,22)}${bl}休憩する</b><small>作業をやめて、記録を止めます</small></button><button class="btn sec" style="--bt:${ACCENT}" data-act="contWork"><b style="font-size:17px">休憩せずに作業を続ける</b><small>記録はそのまま、もう1回</small></button><button class="lnk" style="font-size:13px;min-height:40px" data-act="endAll">休憩せずに、ここで終わりにする</button>`;
  else b=`<button class="btn pri" data-act="contWork"><b>作業を続ける</b><small>${s.kind==='countdown'?'記録はそのまま続きます':'記録を始めて、次の1回'}</small></button><button class="btn sec" data-act="stopWork"><b>作業をやめる</b><small>${s.kind==='countdown'?'記録を止めます':'ポモドーロを終わりにします'}</small></button>`;
  const green=s.phase!=='work'||toBreak;
- return`<div class="grab"></div><div class="fin" role="dialog" aria-label="${esc(head)}"><span style="width:58px;height:58px;color:${green?'var(--green)':ACCENT};display:block">${green?IC.cup:IC.check}</span><h3>${head}</h3>${a?`<div class="n">${esc(dn(a))}</div>`:''}<p class="x">${ex}</p><div class="col">${b}</div></div>`}
+ const tapBtn=needTap?`<button class="lnk" style="font-size:15px;min-height:44px;font-weight:600" data-act="ringNow">🔔 音が鳴らない時は、ここを押してください</button>`:'';
+ return`<div class="grab"></div><div class="fin" role="dialog" aria-label="${esc(head)}"><span style="width:58px;height:58px;color:${green?'var(--green)':ACCENT};display:block">${green?IC.cup:IC.check}</span><h3>${head}</h3>${a?`<div class="n">${esc(dn(a))}</div>`:''}<p class="x">${ex}</p>${tapBtn}<div class="col">${b}</div></div>`}
 function toLocal(t){const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
 const fromLocal=v=>new Date(v).getTime();
 function sheetHTML(){const sh=S.sheet;if(!sh)return'';
@@ -622,6 +645,7 @@ function render(){
  $('tabs').innerHTML=[['作業',IC.timer],['記録',IC.chart],['設定',IC.gear]].map(([n,svg],i)=>`<button role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${svg}${n}</button>`).join('');
  $('sheetL').classList.toggle('on',!!S.sheet);if(S.sheet)$('sheet').innerHTML=sheetHTML();
  $('finL').classList.toggle('on',!!S.finish);if(S.finish)$('fin').innerHTML=finishHTML();
+ const tp=$('tip');if(tp)tp.hidden=!(T()&&T().endsAt!=null&&!S.finish);syncWake();
 }
 function renderSheet(){$('sheet').innerHTML=sheetHTML()}
 function live(){const n=now(),s=T();
@@ -631,13 +655,14 @@ function live(){const n=now(),s=T();
  const dt=document.querySelector('[data-live=daytot]');if(dt){const day=rDay(n);dt.textContent='合計 '+hms(entriesIn(day,n).reduce((a,e)=>a+shownSec(e,day,n),0))}
  const d=new Date(n);$('clk').textContent=d.getHours()+':'+p2(d.getMinutes())}
 let lastSec=0,lastDay=sod(now());
-function tick(){if(check())render();
+function tick(){if(check()){if(tut!=null){tut=null;drawTut()}if(over){over=null;drawOver()}render()}
+ if(speed>1&&now()>=sod(Date.now())+DAY-60e3){setSpeed(1);const f=$('fast');if(f)f.checked=false;render();alertBox('お試し速度を止めました','このまま進むと日付が変わり、「今日の記録」が空に見えてしまうため、ここからは実際の時間で進みます。',[{t:'OK',c:1}])}
  if(sod(now())!==lastDay){lastDay=sod(now());render()}
  live();const r=Math.floor(Date.now()/1000);
  if(r!==lastSec){lastSec=r;if(S.tab===1&&!S.recNav&&(running()||T())){const g=$('goal');if(g)g.outerHTML=goalCard()}}}
 
 /* ===== 押した時 ===== */
-function doAct(name){const s=S.set;switch(name){
+function doAct(name){const s=S.set;if(['start','resume','contWork','stopWork','setupGo'].includes(name))unlockAudio(true);switch(name){
  case'start':{const a=chosenAct();if(!a)return;if(s.mode==='record')switchTo(a);else if(s.mode==='pomodoro')startPomodoro(a);else startCountdown(s.cdMin,s.cdSec,a);S.open={};break}
  case'stopRec':stop();changed();break;
  case'pause':pauseT();break;case'resume':resumeT();break;case'cancelT':cancelT();break;
@@ -662,7 +687,8 @@ function doAct(name){const s=S.set;switch(name){
  case'tutorial':tut=0;drawTut();return;
  case'tutNext':if(tut<4){tut++;drawTut()}else{tut=null;drawTut()}return;
  case'tutEnd':tut=null;drawTut();return;
- case'csv':csv();return}
+ case'csv':csv();return
+ case'ringNow':if(S.finish&&S.set.soundOn)play(S.set.soundID,true);break}
  render()}
 function openEntry(e,isNew){S.open={};S.sheet={type:'entry',e:{...e},isNew,orig:isNew?null:{...e},hasEnd:e.e!=null,endTouched:false};render()}
 function saveEntry(){const sh=S.sheet,e={...sh.e};if(!act(e.a))return;const cur=S.entries.find(x=>x.id===e.id);
@@ -724,10 +750,11 @@ document.addEventListener('pointerup',ev=>{endPress();if(!drag)return;const d=dr
  const e=S.entries.find(x=>x.id===d.row.parentElement.dataset.entry);if(e)openEntry(e,false)});
 document.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-chip]'))ev.preventDefault()});
 document.addEventListener('change',ev=>{const t=ev.target;
- if(t.id==='fast'){setSpeed(t.checked?60:1);render();return}
+ if(t.id==='fast'){if(t.checked&&now()>=sod(Date.now())+DAY-60e3){t.checked=false;alertBox('お試し速度は使えません','今日の残りが少ないため、お試し速度にすると日付が変わってしまいます。実際の時間でお試しください。',[{t:'OK',c:1}]);return}setSpeed(t.checked?60:1);render();return}
  if(t.id==='sndfile'&&t.files[0]){const f=t.files[0],url=URL.createObjectURL(f),au=new Audio();au.preload='metadata';
-  au.addEventListener('loadedmetadata',()=>{const c={id:'c-'+nid(),name:f.name.replace(/\.[^.]+$/,''),url,sec:au.duration||0};S.custom.push(c);S.set.soundID=c.id;play(c.id);render()},{once:true});
-  au.addEventListener('error',()=>alertBox('この音は使えません','別のファイルを選んでください。',[{t:'OK',c:1}]),{once:true});au.src=url;t.value='';return}
+  let added=false;const addIt=()=>{if(added)return;added=true;const c={id:'c-'+nid(),name:f.name.replace(/\.[^.]+$/,''),url,sec:isFinite(au.duration)?au.duration:0};S.custom.push(c);S.set.soundID=c.id;render()};
+  au.addEventListener('loadedmetadata',addIt,{once:true});setTimeout(addIt,3000);
+  au.addEventListener('error',()=>{if(added)return;added=true;alertBox('この音は使えません','別のファイルを選んでください。',[{t:'OK',c:1}])},{once:true});au.src=url;t.value='';return}
  if(t.dataset.sw){const k=t.dataset.sw;if(k==='hasEnd'){S.sheet.hasEnd=t.checked;if(t.checked&&S.sheet.e.e==null)S.sheet.e.e=now();renderSheet();return}S.set[k]=t.checked;if(k==='soundOn'&&!t.checked)stopRinging();render();return}
  const w=t.closest('[data-wheel]');if(w){const k=w.dataset.wheel,g=x=>{const s=w.querySelector(`[data-w=${x}]`);return s?+s.value:0};
   if(k==='agoal'){S.sheet.a.goal=Math.min(1440,g('h')*60+g('m'))||null;renderSheet();return}
