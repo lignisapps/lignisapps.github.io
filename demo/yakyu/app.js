@@ -171,9 +171,9 @@ function viewStrike() {
     <div class="secf">捕手の後ろ（ホームベースの後ろ）から、投手に向けて<b>スロー（1秒120〜240コマ）</b>で撮った動画を使います。1本に1球。投げる所の前後2秒くらいに切ってあると早く終わります。</div>
     <div class="sec"><div class="sech">撮った時のこと</div><div class="group">
       <div class="row"><span class="grow">撮り方</span><div class="seg sm">${[false, true].map((h) => `<button data-act="hh-${h ? 1 : 0}" class="${s.handheld === h ? 'on' : ''}">${h ? '手持ち' : '三脚・置き'}</button>`).join('')}</div></div>
-      <div class="row"><span class="grow">スマホからホームベースまで</span><button class="step" data-act="plate--">−</button><b class="rnd mono w4">${s.plate.toFixed(1)}m</b><button class="step" data-act="plate-+">＋</button></div>
+      <div class="row col"><span>スマホからホームベースまで</span>${wheel('plate', 0.5, 6, 0.5, (v) => v.toFixed(1) + ' m')}</div>
       <div class="row"><span class="grow">投げる手</span><div class="seg sm">${[true, false].map((r) => `<button data-act="thr-${r ? 'r' : 'l'}" class="${s.right === r ? 'on' : ''}">${r ? '右' : '左'}</button>`).join('')}</div></div>
-      <div class="row"><span class="grow">カメラの画角（横の広さ）</span><button class="step" data-act="fov--">−</button><b class="rnd mono w4">${s.fov}°</b><button class="step" data-act="fov-+">＋</button></div>
+      <div class="row col"><span>カメラの画角（横の広さ）</span>${wheel('fov', 40, 120, 5, (v) => v + '°')}</div>
     </div><div class="secf">画角は、ふつうのカメラ（1倍）でおよそ65°です。0.5倍（超広角）なら約105°にしてください。</div></div>
   </div>`;
 }
@@ -256,6 +256,38 @@ function speedChart(ps) {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="球速の移り変わり">${g}<text x="${L}" y="${H - 4}">古い</text><text x="${W - 4}" y="${H - 4}" text-anchor="end">新しい（km/h）</text></svg>`;
 }
 
+// ---------- ドラムロール（回して選ぶ） ----------
+const ITEM_H = 36;
+function wheel(key, min, max, step, fmt) {
+  const vals = []; for (let v = min; v <= max + 1e-9; v += step) vals.push(Math.round(v * 10) / 10);
+  return `<div class="wheel" data-wheel="${key}" data-vals="${vals.join(',')}" role="listbox" tabindex="0" aria-label="${key}"><div class="wheel-band"></div><div class="wheel-in">${vals.map((v) => `<div class="wheel-item" data-v="${v}">${esc(fmt(v))}</div>`).join('')}</div></div>`;
+}
+function bindWheels() {
+  for (const el of document.querySelectorAll('[data-wheel]')) {
+    const key = el.dataset.wheel, vals = el.dataset.vals.split(',').map(Number), sc = el.querySelector('.wheel-in');
+    const items = [...sc.children];
+    const idxOf = (v) => { let b = 0; vals.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(vals[b] - v)) b = i; }); return b; };
+    const mark = (i) => items.forEach((it, k) => { it.classList.toggle('on', k === i); it.setAttribute('aria-selected', k === i); });
+    let i0 = idxOf(S.settings[key]); sc.scrollTop = i0 * ITEM_H; mark(i0);
+    let tm = null;
+    const commit = () => {
+      const i = Math.max(0, Math.min(vals.length - 1, Math.round(sc.scrollTop / ITEM_H)));
+      mark(i);
+      if (S.settings[key] !== vals[i]) { S.settings[key] = vals[i]; saveSettings(); }
+    };
+    sc.addEventListener('scroll', () => { mark(Math.round(sc.scrollTop / ITEM_H)); clearTimeout(tm); tm = setTimeout(commit, 140); }, { passive: true });
+    // 押した数字へ回す
+    sc.addEventListener('click', (e) => { const it = e.target.closest('.wheel-item'); if (it) sc.scrollTo({ top: items.indexOf(it) * ITEM_H, behavior: 'smooth' }); });
+    // パソコンのキーボード（上下の矢印）でも回せる
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      const i = Math.max(0, Math.min(vals.length - 1, Math.round(sc.scrollTop / ITEM_H) + (e.key === 'ArrowDown' ? 1 : -1)));
+      sc.scrollTo({ top: i * ITEM_H, behavior: 'smooth' });
+    });
+  }
+}
+
 // ---------- 描く ----------
 function render() {
   const v = $('#view');
@@ -263,6 +295,7 @@ function render() {
   v.innerHTML = html;
   for (const b of document.querySelectorAll('.tabbar button')) b.classList.toggle('on', b.dataset.tab === S.tab);
   if (!S.guide && S.tab === 'strike' && S.strike.step === 'adjust') bindAdjust();
+  bindWheels();
   if (!S.guide && S.tab === 'form' && S.form.step === 'result') bindPlayer();
 }
 function go(tab) { S.tab = tab; S.guide = false; render(); $('#view').scrollTop = 0; }
@@ -389,7 +422,6 @@ document.addEventListener('click', (ev) => {
   const t = ev.target.closest('[data-act],[data-tab]'); if (!t) return;
   if (t.dataset.tab) { if (S.tab === t.dataset.tab && !S.guide) { if (t.dataset.tab === 'strike' && S.strike.step !== 'busy') S.strike = { step: 'list' }; if (t.dataset.tab === 'form' && S.form.step !== 'busy') S.form = { step: 'list' }; } go(t.dataset.tab); return; }
   const a = t.dataset.act, s = S.settings;
-  const num = (k, d, lo, hi) => { s[k] = Math.round(Math.max(lo, Math.min(hi, s[k] + d)) * 10) / 10; saveSettings(); render(); };
   if (a === 'go-form-batting' || a === 'go-form-pitching') { s.formKind = a.endsWith('batting') ? 'batting' : 'pitching'; saveSettings(); if (S.form.step !== 'busy') S.form = { step: 'list' }; go('form'); }
   else if (a === 'go-strike') go('strike');
   else if (a.startsWith('kind-')) { s.formKind = a.slice(5); saveSettings(); render(); }
@@ -407,8 +439,6 @@ document.addEventListener('click', (ev) => {
   else if (a === 'guide') { S.guide = true; render(); $('#view').scrollTop = 0; }
   else if (a === 'guide-close') { S.guide = false; render(); }
   else if (a === 'hh-0' || a === 'hh-1') { s.handheld = a === 'hh-1'; saveSettings(); render(); }
-  else if (a === 'plate--') num('plate', -0.5, 0.5, 6); else if (a === 'plate-+') num('plate', 0.5, 0.5, 6);
-  else if (a === 'fov--') num('fov', -5, 40, 120); else if (a === 'fov-+') num('fov', 5, 40, 120);
   else if (a.startsWith('ball-sample-')) {
     const b = BALL_SAMPLES.find((x) => x.id === a.slice(12));
     runJudge({ src: b.src, sample: { ...b, handheld: false, answer: { straight: 128, curve: 100, slider: 112 }[b.id] }, slow: 1 });
