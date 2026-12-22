@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://klado.jp/">
 <meta property="og:title" content="KLADO｜アプリ開発">
 <meta property="og:description" content="可能性を育て、価値を創造する。KLADO は「こんなアプリがあったらいいな」をLINEで受け付けて、小さなスマホアプリにしています。">
-<link rel="stylesheet" href="assets/site.css?v=20261209f">
+<link rel="stylesheet" href="assets/site.css?v=20261223a">
 
 </head>
 <body class="home-page">
@@ -125,9 +125,10 @@
         <div class="ask-stars" role="img" aria-label="★1〜5 の5段階の評価"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div>
         <p class="ask-scale">★1〜5 の5段階</p>
         <p class="ask-ok">★1つだけでも、大歓迎です</p>
-        <p>App Store の評価は ★1〜5 の5段階です。いくつでも構いませんので、★をひとつ押していただけるとうれしいです。ひとこと添えていただければ、次の改善に必ず目を通します。いただいた評価は、ほかの方がアプリを見つける手がかりにもなります。</p>
+        <div class="ask-body"><p>App Store も Google Play も、評価は ★1〜5 の5段階です。</p><p>★1つでもいいので、押していただけるとうれしいです。</p><p>ひとこと添えていただければ、次の改善に必ず目を通します。</p><p>いただいた評価は、ほかの方がアプリを見つける手がかりにもなります。</p></div>
         <div class="ask-btns">
-          <a href="https://apps.apple.com/jp/developer/yudai-yamaguchi/id6830692097" class="ask-btn ask-write-btn nw" target="_blank" rel="noopener"><span class="ask-btn-main">レビューを書く&nbsp;↗</span><small>App Store のアプリ一覧が開きます</small></a>
+          <a href="https://apps.apple.com/jp/developer/yudai-yamaguchi/id6830692097" class="ask-btn ask-write-btn ask-apple nw" target="_blank" rel="noopener"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.6-4.4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg></i><span class="ask-btn-main">App Store でレビュー&nbsp;↗</span><small>iPhone の方・アプリ一覧が開きます</small></a>
+          <a href="https://play.google.com/store/apps/developer?id=KLADO" class="ask-btn ask-write-btn ask-play nw" target="_blank" rel="noopener"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .5.5.8 1 .6l15.2-8.8a.7.7 0 0 0 0-1.2L5 2.6c-.5-.2-1 .1-1 .6z"/></svg></i><span class="ask-btn-main">Google Play でレビュー&nbsp;↗</span><small>Android の方・アプリ一覧が開きます</small></a>
           <a href="#review" class="ask-btn ask-btn-sub nw">レビューの書き方を見る&nbsp;↓</a>
         </div>
       </div>
@@ -137,32 +138,59 @@
 
   <section id="review">
     <details class="brand-more rv-more" id="review-more">
-      <summary><span class="bm-title"><span class="rv-star" aria-hidden="true">★</span>App Store のレビューの書き方</span><span class="bm-sub kp">★をつけるだけなら<wbr>1分。<wbr>押すと手順が<wbr>開きます</span></summary>
+      <summary><span class="bm-title"><span class="rv-star" aria-hidden="true">★</span>レビューの書き方（App Store・Google Play）</span><span class="bm-sub kp">★をつけるだけなら<wbr>1分。<wbr>押すと手順が<wbr>開きます</span></summary>
     <div class="rv-body">
-    <p class="muted rv-lead">★をつけるだけでも1分かかりません。アプリの「ここが良かった」「ここがほしい」が、次のアプリづくりと、ほかの人がアプリを見つける助けになります。</p>
-    <ol class="steps rv-steps">
-      <li><h3>アプリのページを開く</h3><p>iPhone の App Store でアプリの名前を検索するか、このページの「App Storeで入れる」を押します。</p></li>
-      <li><h3>★をタップする</h3><p>ページを下へ進めると「評価とレビュー」があります。「タップして評価」の★を、1〜5の好きな数だけタップ。これだけで評価は送られます。</p></li>
-      <li><h3>「レビューを書く」を押す</h3><p>すぐ近くの「レビューを書く」を押すと、タイトルと本文を書く画面が開きます。</p></li>
-      <li><h3>ひとこと書いて送信</h3><p>タイトルと本文を書いて、右上の「送信」。本文はひとことでも大丈夫です。</p></li>
-    </ol>
-    <div class="rv-quick">
-      <p><b>いちばん早い方法</b>：アプリを iPhone で押すと、App Store の「レビューを書く」画面がそのまま開きます。</p>
-      <details class="rv-list">
-        <summary class="ask-btn nw">アプリ一覧を開く<span class="rv-caret" aria-hidden="true">▾</span></summary>
-        <div class="ask-write"><a href="https://apps.apple.com/jp/app/id6838325273?action=write-review"><img src="img/sagyo-icon.jpg" alt="" width="40" height="40"><span>作業ログ</span></a><a href="https://apps.apple.com/jp/app/id6837295654?action=write-review"><img src="img/irokui-icon.jpg" alt="" width="40" height="40"><span>色喰いの塔</span></a><a href="https://apps.apple.com/jp/app/id6836792710?action=write-review"><img src="img/korokoro-icon.jpg" alt="" width="40" height="40"><span>ころころ分岐</span></a><a href="https://apps.apple.com/jp/app/id6835137163?action=write-review"><img src="img/teichi-icon.jpg" alt="" width="40" height="40"><span>底値ジャッジ</span></a><a href="https://apps.apple.com/jp/app/id6835271807?action=write-review"><img src="img/hitofude-icon.jpg" alt="" width="40" height="40"><span>ひと筆スイッチ</span></a><a href="https://apps.apple.com/jp/app/id6833970714?action=write-review"><img src="img/morse-icon.jpg" alt="" width="40" height="40"><span>トンツー道場</span></a><a href="https://apps.apple.com/jp/app/id6833363759?action=write-review"><img src="img/waza-icon.jpg" alt="" width="40" height="40"><span>技くらべ</span></a><a href="https://apps.apple.com/jp/app/id6831988013?action=write-review"><img src="img/wareki-icon.jpg" alt="" width="40" height="40"><span>年齢・和暦早見表</span></a><a href="https://apps.apple.com/jp/app/id6831956818?action=write-review"><img src="img/tairyoku-icon.jpg" alt="" width="40" height="40"><span>体力検定トレーナー</span></a><a href="https://apps.apple.com/jp/app/id6830692095?action=write-review"><img src="img/junalcohol-icon.jpg" alt="" width="40" height="40"><span>純アルコール手帳</span></a></div>
-      </details>
+    <p class="muted rv-lead">★をつけるだけでも1分かかりません。App Store も Google Play も、評価は ★1〜5 の5段階です。お使いのスマホを選んでください。</p>
+    <div class="rv-tabs">
+      <input type="radio" name="rv-os" id="rv-ios" checked><input type="radio" name="rv-os" id="rv-and">
+      <div class="rv-seg" role="group" aria-label="お使いのスマホ">
+        <label for="rv-ios" class="seg-apple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.6-4.4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span>iPhone<small>App Store</small></span></label>
+        <label for="rv-and" class="seg-play"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .5.5.8 1 .6l15.2-8.8a.7.7 0 0 0 0-1.2L5 2.6c-.5-.2-1 .1-1 .6z"/></svg><span>Android<small>Google Play</small></span></label>
+      </div>
+      <div class="rv-pane rv-pane-ios">
+        <p class="rv-pane-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.6-4.4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>iPhone の手順</p>
+        <ol class="rv-flow">
+          <li><b>アプリのページを開く</b><span>App Store でアプリの名前を検索するか、このページの「App Store」のボタンを押します。</span></li>
+          <li><b>★をタップする</b><span>ページを下へ進めると「評価とレビュー」。「タップして評価」の★を1〜5の好きな数だけ。これだけで評価は送られます。</span></li>
+          <li><b>「レビューを書く」を押す</b><span>すぐ近くにあります。タイトルと本文を書く画面が開きます。</span></li>
+          <li><b>書いて「送信」</b><span>右上の「送信」。本文はひとことでも大丈夫です。</span></li>
+        </ol>
+        <div class="rv-quick">
+          <p><b>いちばん早い方法</b>：下のアプリを iPhone で押すと、「レビューを書く」画面がそのまま開きます。</p>
+          <details class="rv-list">
+            <summary class="ask-btn nw">アプリ一覧を開く<span class="rv-caret" aria-hidden="true">▾</span></summary>
+            <div class="ask-write"><a href="https://apps.apple.com/jp/app/id6838325273?action=write-review"><img src="img/sagyo-icon.jpg" alt="" width="40" height="40"><span>作業ログ</span></a><a href="https://apps.apple.com/jp/app/id6837295654?action=write-review"><img src="img/irokui-icon.jpg" alt="" width="40" height="40"><span>色喰いの塔</span></a><a href="https://apps.apple.com/jp/app/id6836792710?action=write-review"><img src="img/korokoro-icon.jpg" alt="" width="40" height="40"><span>ころころ分岐</span></a><a href="https://apps.apple.com/jp/app/id6835137163?action=write-review"><img src="img/teichi-icon.jpg" alt="" width="40" height="40"><span>底値ジャッジ</span></a><a href="https://apps.apple.com/jp/app/id6835271807?action=write-review"><img src="img/hitofude-icon.jpg" alt="" width="40" height="40"><span>ひと筆スイッチ</span></a><a href="https://apps.apple.com/jp/app/id6833970714?action=write-review"><img src="img/morse-icon.jpg" alt="" width="40" height="40"><span>トンツー道場</span></a><a href="https://apps.apple.com/jp/app/id6833363759?action=write-review"><img src="img/waza-icon.jpg" alt="" width="40" height="40"><span>技くらべ</span></a><a href="https://apps.apple.com/jp/app/id6831988013?action=write-review"><img src="img/wareki-icon.jpg" alt="" width="40" height="40"><span>年齢・和暦早見表</span></a><a href="https://apps.apple.com/jp/app/id6831956818?action=write-review"><img src="img/tairyoku-icon.jpg" alt="" width="40" height="40"><span>体力検定トレーナー</span></a><a href="https://apps.apple.com/jp/app/id6830692095?action=write-review"><img src="img/junalcohol-icon.jpg" alt="" width="40" height="40"><span>純アルコール手帳</span></a></div>
+          </details>
+        </div>
+      </div>
+      <div class="rv-pane rv-pane-and">
+        <p class="rv-pane-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .5.5.8 1 .6l15.2-8.8a.7.7 0 0 0 0-1.2L5 2.6c-.5-.2-1 .1-1 .6z"/></svg>Android の手順</p>
+        <ol class="rv-flow">
+          <li><b>アプリのページを開く</b><span>Google Play ストアでアプリの名前を検索するか、このページの「Google Play」のボタンを押します。</span></li>
+          <li><b>★をタップする</b><span>ページを下へ進めると「このアプリを評価」。★を1〜5の好きな数だけタップします。</span></li>
+          <li><b>書いて「投稿」</b><span>レビューを書く画面が開きます。本文はひとことでも大丈夫です。</span></li>
+        </ol>
+        <div class="rv-quick">
+          <p><b>いちばん早い方法</b>：下のアプリを Android で押すと、Google Play のアプリのページが開きます。「このアプリを評価」の★から書けます。</p>
+          <details class="rv-list">
+            <summary class="ask-btn nw">アプリ一覧を開く<span class="rv-caret" aria-hidden="true">▾</span></summary>
+            <div class="ask-write"><a href="https://play.google.com/store/apps/details?id=jp.klado.sagyo" target="_blank" rel="noopener"><img src="img/sagyo-icon.jpg" alt="" width="40" height="40"><span>作業ログ</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.irokui" target="_blank" rel="noopener"><img src="img/irokui-icon.jpg" alt="" width="40" height="40"><span>色喰いの塔</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.korokoro" target="_blank" rel="noopener"><img src="img/korokoro-icon.jpg" alt="" width="40" height="40"><span>ころころ分岐</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.teichi" target="_blank" rel="noopener"><img src="img/teichi-icon.jpg" alt="" width="40" height="40"><span>底値ジャッジ</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.hitofude" target="_blank" rel="noopener"><img src="img/hitofude-icon.jpg" alt="" width="40" height="40"><span>ひと筆スイッチ</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.waza" target="_blank" rel="noopener"><img src="img/waza-icon.jpg" alt="" width="40" height="40"><span>技くらべ</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.wareki" target="_blank" rel="noopener"><img src="img/wareki-icon.jpg" alt="" width="40" height="40"><span>年齢・和暦早見表</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.tairyoku" target="_blank" rel="noopener"><img src="img/tairyoku-icon.jpg" alt="" width="40" height="40"><span>体力検定トレーナー</span></a><a href="https://play.google.com/store/apps/details?id=jp.klado.junalcohol" target="_blank" rel="noopener"><img src="img/junalcohol-icon.jpg" alt="" width="40" height="40"><span>純アルコール手帳</span></a></div>
+          </details>
+        </div>
+      </div>
     </div>
+    <script>if(/Android/i.test(navigator.userAgent))document.getElementById('rv-and').checked=true;</script>
+    <p class="rv-common">iPhone・Android 共通</p>
     <div class="rv-tips">
       <div><h3>何を書けばいい？</h3>
         <ul><li>どんな時に使ったか（例：「毎晩の晩酌の記録に」「検定の前の練習に」）</li>
             <li>良かったところ（例：「押すだけで楽」「表が見やすい」）</li>
-            <li>あったらうれしい機能（例：「Apple Watch でも使いたい」）</li></ul>
+            <li>あったらうれしい機能（例：「ウォッチでも使いたい」）</li></ul>
         <p class="muted">例：「年賀状の準備に年齢早見表を使いました。干支と年齢が一緒に見られて便利です。」</p></div>
       <div><h3>知っておくと安心</h3>
-        <ul><li>レビューは App Store で公開され、App Store のニックネームが表示されます（本名は出ません）。</li>
+        <ul><li>表示される名前：iPhone は App Store のニックネーム（本名は出ません）、Android は Google アカウントの名前とアイコン。</li>
+            <li>そのアプリを入れたアカウントで書けます。</li>
             <li>あとから同じ場所で書き直したり、消したりできます。</li>
-            <li>そのアプリを入れた Apple Account で書けます。</li>
             <li>不具合や、すぐ答えがほしい質問は、レビューより <a href="mailto:info@klado.jp">メール</a> か LINE が早く届きます。</li></ul></div>
     </div>
     </div>
