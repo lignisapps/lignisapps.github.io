@@ -49,6 +49,15 @@
 .ac-ext{color:var(--muted);text-decoration:none}
 .ac-ext:hover{color:var(--ink);text-decoration:underline}
 .apps-empty{text-align:center;color:var(--muted);margin:30px 0 0}
+.ac-stores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ac-store{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:4px;min-width:0;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:14px;padding:8px 12px;line-height:1.25;transition:opacity .15s}
+.ac-store small{grid-column:1;font-size:10px;font-weight:700;opacity:.75}
+.ac-store b{grid-column:1;font-size:14px;font-weight:800;letter-spacing:0;white-space:nowrap}
+.ac-store i{grid-column:2;grid-row:1/3;font-style:normal;font-size:14px;opacity:.8}
+.ac-store:hover{opacity:.85}
+.ac-store.is-apple{background:#0A7CFF;color:#fff}
+.ac-store.is-play{background:#01875F;color:#fff}
+.ac-store.is-soon{background:transparent;color:var(--muted);border:1px dashed var(--line)}
 .apps-cta{margin:56px 0 0;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px 22px;position:relative;overflow:hidden;isolation:isolate}
 .apps-cta::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;z-index:-1;background:radial-gradient(40% 60% at 50% 100%,var(--glow1),transparent 70%)}
 .apps-cta h2{margin:6px 0 8px}
@@ -66,7 +75,8 @@
     <p class="hero-sub">暮らしの「ちょっと不便」から、<wbr>芽吹いたアプリたち。</p>
     <ul class="stats">
       <li><b>10本</b><span class="kp">アプリ</span></li>
-      <li><b>iPhone</b><span class="kp">Android は<wbr>準備中</span></li>
+      <li><b>iPhone</b><span class="kp">App Store<wbr>で10本</span></li>
+      <li><b>Android</b><span class="kp">Google Play<wbr>で9本</span></li>
     </ul>
   </div>
 </header>
@@ -76,52 +86,62 @@
       <li class="acard" data-cat="しごと" data-status="live" style="--c:#295C9E;--cd:#7FAEE8">
         <a class="ac-head" href="../sagyo/"><img src="../img/sagyo-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>作業ログ</h3><p class="ac-kind">作業時間をワンタップで記録</p></a>
         <p class="ac-desc">やっている作業を押すだけで記録。別の作業を押すと切り替わります。ロック画面で経過時間、グラフで振り返り。記録は消えません。</p>
-        <div class="ac-foot"><span class="ac-cat">#しごと</span><span class="ac-links"><a class="ac-more" href="../sagyo/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6838325273">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#しごと</span><span class="ac-links"><a class="ac-more" href="../sagyo/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6838325273" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.sagyo" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="あそぶ" data-status="live" style="--c:#B0782A;--cd:#E0A955">
         <a class="ac-head" href="../irokui/"><img src="../img/irokui-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>色喰いの塔</h3><p class="ac-kind">色を吸って強くなる、30階の塔のRPG</p></a>
         <p class="ac-desc">床の色を吸うと、赤は攻撃、青は守り、黄は2回動ける。敵も同じ色を狙ってくる。1手ずつ考えて上る、30階の塔のローグライクRPG。</p>
-        <div class="ac-foot"><span class="ac-cat">#あそぶ</span><span class="ac-links"><a class="ac-more" href="../irokui/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6837295654">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#あそぶ</span><span class="ac-links"><a class="ac-more" href="../irokui/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6837295654" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.irokui" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="あそぶ" data-status="live" style="--c:#9A6A3D;--cd:#D9A877">
         <a class="ac-head" href="../korokoro/"><img src="../img/korokoro-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>ころころ分岐</h3><p class="ac-kind">転がる玉を同じ色へ、分岐の反射ゲーム</p></a>
         <p class="ac-desc">転がってくるガラス玉を、分かれ道の板を切り替えて同じ色の受け皿へ。30段階と、どこまでも速くなるエンドレス。</p>
-        <div class="ac-foot"><span class="ac-cat">#あそぶ</span><span class="ac-links"><a class="ac-more" href="../korokoro/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6836792710">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#あそぶ</span><span class="ac-links"><a class="ac-more" href="../korokoro/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6836792710" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.korokoro" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="暮らし" data-status="live" style="--c:#E86119;--cd:#FF8F4C">
         <a class="ac-head" href="../teichi/"><img src="../img/teichi-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>底値ジャッジ</h3><p class="ac-kind">レシートで記録、売り場で安いか判定</p></a>
         <p class="ac-desc">レシートを撮るだけで、買った値段を記録。売り場で値段を打てば、いつもの底値より安いか高いかがすぐ分かります。</p>
-        <div class="ac-foot"><span class="ac-cat">#暮らし</span><span class="ac-links"><a class="ac-more" href="../teichi/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6835137163">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#暮らし</span><span class="ac-links"><a class="ac-more" href="../teichi/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6835137163" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.teichi" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="あそぶ" data-status="live" style="--c:#A87B22;--cd:#E0B862">
         <a class="ac-head" href="../hitofude/"><img src="../img/hitofude-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>ひと筆スイッチ</h3><p class="ac-kind">光る点で道がひらく一筆書きパズル</p></a>
         <p class="ac-desc">指を離さずに、全部の点を一筆でつなぐパズル。金色の点を通ると、閉じていた道がひらきます。60面と毎日の1問。</p>
-        <div class="ac-foot"><span class="ac-cat">#あそぶ</span><span class="ac-links"><a class="ac-more" href="../hitofude/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6835271807">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#あそぶ</span><span class="ac-links"><a class="ac-more" href="../hitofude/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6835271807" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.hitofude" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="学ぶ" data-status="live" style="--c:#D9731A;--cd:#F2A35A">
         <a class="ac-head" href="../morse/"><img src="../img/morse-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>トンツー道場</h3><p class="ac-kind">欧文・和文のモールス練習アプリ</p></a>
         <p class="ac-desc">アマチュア無線のCWを始めたい人のための、欧文・和文のモールス練習。聞く・打つ・マイクで聞き取る。</p>
-        <div class="ac-foot"><span class="ac-cat">#学ぶ</span><span class="ac-links"><a class="ac-more" href="../morse/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6833970714">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#学ぶ</span><span class="ac-links"><a class="ac-more" href="../morse/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6833970714" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><span class="ac-store is-soon"><small>Android</small><b>準備中</b></span></div>
       </li>
       <li class="acard" data-cat="からだ" data-status="live" style="--c:#C2412D;--cd:#F2876F">
         <a class="ac-head" href="../waza/"><img src="../img/waza-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>技くらべ</h3><p class="ac-kind">格闘技・武道のフォームを動画で比べるアプリ</p></a>
         <p class="ac-desc">格闘技・武道の技の動画を、並べて・重ねて・スローで見比べ。骨格の線と3Dで、お手本との違いが分かります。</p>
-        <div class="ac-foot"><span class="ac-cat">#からだ</span><span class="ac-links"><a class="ac-more" href="../waza/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6833363759">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#からだ</span><span class="ac-links"><a class="ac-more" href="../waza/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6833363759" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.waza" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="暮らし" data-status="live" style="--c:#13809C;--cd:#5CC6E0">
         <a class="ac-head" href="../wareki/"><img src="../img/wareki-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>年齢・和暦早見表</h3><p class="ac-kind">西暦・和暦・年齢の早見表アプリ</p></a>
         <p class="ac-desc">西暦・和暦・年齢・干支・厄年が一目で分かる早見表。ペットの年齢を人間の年齢に直す計算も。</p>
-        <div class="ac-foot"><span class="ac-cat">#暮らし</span><span class="ac-links"><a class="ac-more" href="../wareki/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6831988013">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#暮らし</span><span class="ac-links"><a class="ac-more" href="../wareki/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6831988013" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.wareki" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="からだ" data-status="live" style="--c:#4E6B24;--cd:#A6C96A">
         <a class="ac-head" href="../tairyoku/"><img src="../img/tairyoku-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>体力検定トレーナー</h3><p class="ac-kind">腕立て伏せ・腹筋・3000m走の練習アプリ</p></a>
         <p class="ac-desc">腕立て伏せ・腹筋・3000m走の練習と記録に。前回の記録と「目標まであと何回」がひと目で分かります。</p>
-        <div class="ac-foot"><span class="ac-cat">#からだ</span><span class="ac-links"><a class="ac-more" href="../tairyoku/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6831956818">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#からだ</span><span class="ac-links"><a class="ac-more" href="../tairyoku/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6831956818" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.tairyoku" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
       <li class="acard" data-cat="からだ" data-status="live" style="--c:#0A7A5C;--cd:#4FD1A5">
         <a class="ac-head" href="../junalcohol/"><img src="../img/junalcohol-icon.jpg" alt="" width="88" height="88" loading="lazy"><h3>純アルコール手帳</h3><p class="ac-kind">iPhoneの飲酒記録アプリ</p></a>
         <p class="ac-desc">押すだけで、飲んだお酒を純アルコールのグラムで記録。今日・今週の量や休肝日がひと目で分かります。</p>
-        <div class="ac-foot"><span class="ac-cat">#からだ</span><span class="ac-links"><a class="ac-more" href="../junalcohol/">詳しく見る</a><a class="ac-ext" href="https://apps.apple.com/jp/app/id6830692095">App Store ↗</a></span></div>
+        <div class="ac-foot"><span class="ac-cat">#からだ</span><span class="ac-links"><a class="ac-more" href="../junalcohol/">詳しく見る</a></span></div>
+        <div class="ac-stores"><a class="ac-store is-apple" href="https://apps.apple.com/jp/app/id6830692095" target="_blank" rel="noopener"><small>iPhone</small><b>App Store</b><i aria-hidden="true">↗</i></a><a class="ac-store is-play" href="https://play.google.com/store/apps/details?id=jp.klado.junalcohol" target="_blank" rel="noopener"><small>Android</small><b>Google Play</b><i aria-hidden="true">↗</i></a></div>
       </li>
   </ul>
   <p class="apps-empty" id="apps-empty" hidden>このしぼりこみのアプリは、まだありません。</p>
