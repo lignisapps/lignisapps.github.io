@@ -389,3 +389,15 @@ p{text-wrap:pretty}
 .lp-cta{display:flex;flex-wrap:wrap;gap:10px}
 .btn-store.btn-apple{background:#0A7CFF;color:#fff}
 .btn-store.btn-play{background:#01875F;color:#fff}
+/* 2026-12-23 ホームのアプリ紹介のカード：ストアのボタン（アプリ一覧と同じ形） */
+.app .hstores{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.app .hs{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;min-width:0;text-decoration:none;border-radius:14px;padding:8px 14px;line-height:1.25;transition:opacity .15s}
+.app .hs small{grid-column:2;font-size:10px;font-weight:700;opacity:.8}
+.app .hs b{grid-column:2;font-size:14px;font-weight:800;white-space:nowrap}
+.app .hs i{grid-column:1;grid-row:1/3;display:flex}
+.app .hs i svg{width:20px;height:20px;fill:currentColor}
+.app .hs:hover{opacity:.85}
+.app .hs.is-apple{background:#0A7CFF;color:#fff}
+.app .hs.is-play{background:#01875F;color:#fff}
+.app .hs.is-soon{background:transparent;color:var(--muted);border:1px dashed var(--line);grid-template-columns:1fr}
+.app .hs.is-soon small,.app .hs.is-soon b{grid-column:1}
